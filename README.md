@@ -52,6 +52,8 @@ Open **Scan mailbox** and enter your Gmail address, an **app password**
 Maximums: headers 35, links 35, content 15, attachments 15. A critical indicator
 (such as an auto-run macro or a program inside a ZIP) raises the score to at least 60.
 
+![PhishScan report](phishscan_report.png)
+
 ## License
 MIT
 # Phishscan
