@@ -56,3 +56,4 @@ Maximums: headers 35, links 35, content 15, attachments 15. A critical indicator
 MIT
 # Phishscan
 # Phishscan
+# Phishscan
