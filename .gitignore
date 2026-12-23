@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env
+history.db
+*.msg
+*.eml
+!samples/*.eml
+.DS_Store

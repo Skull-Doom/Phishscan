@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block body %}
+<div class="card">
+  <h1>Check a saved email file</h1>
+  <p class="muted">Upload a suspicious email saved as a <b>.eml</b> file. PhishScan checks the sender, links, wording and attachments, then gives a risk score from 0 to 100.</p>
+  {% if error %}<div class="err">{{ error }}</div>{% endif %}
+  <form action="/analyze" method="post" enctype="multipart/form-data">
+    <input type="file" name="email" accept=".eml" required>
+    <button class="btn" type="submit">Analyze email</button>
+  </form>
+</div>
+<div class="card">
+  <h2>How to get a .eml file</h2>
+  <ul>
+    <li><b>Gmail:</b> open the email &rarr; three dots &rarr; <i>Download message</i></li>
+    <li><b>Outlook:</b> drag the email to your desktop, or File &rarr; Save As &rarr; <i>.eml</i></li>
+  </ul>
+  <p class="muted">The file is analyzed and then deleted; links are never opened.</p>
+</div>
+{% endblock %}

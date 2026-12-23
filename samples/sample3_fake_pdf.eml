@@ -1,0 +1,30 @@
+From: Accounts Team <accounts@company-mail.example>
+To: atharva@example.com
+Subject: Invoice for December
+Date: Sun, 06 Dec 2026 10:00:00 +0530
+Authentication-Results: mx.example.com; spf=pass; dkim=pass; dmarc=pass
+Return-Path: <accounts@company-mail.example>
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="===============1701030078435125299=="
+
+--===============1701030078435125299==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+
+Hello,
+
+Please find the file attached.
+
+Regards
+
+--===============1701030078435125299==
+Content-Type: application/octet-stream
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="Invoice_Dec.pdf"
+MIME-Version: 1.0
+
+TVqQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAGZha2UgdGVzdCBwYXlsb2FkLiBjbWQuZXhlIC9jIHBvd2Vyc2hlbGwgLW5vcCBodHRw
+Oi8vMTg1LjIzNC4yMTkuNzcvcC5iaW4=
+
+--===============1701030078435125299==--

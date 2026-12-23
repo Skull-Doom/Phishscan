@@ -1,0 +1,32 @@
+From: Accounts Team <accounts@company-mail.example>
+To: atharva@example.com
+Subject: Documents
+Date: Sun, 06 Dec 2026 10:00:00 +0530
+Authentication-Results: mx.example.com; spf=pass; dkim=pass; dmarc=pass
+Return-Path: <accounts@company-mail.example>
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="===============6871910619711861014=="
+
+--===============6871910619711861014==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+
+Hello,
+
+Please find the file attached.
+
+Regards
+
+--===============6871910619711861014==
+Content-Type: application/octet-stream
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="Documents.zip"
+MIME-Version: 1.0
+
+UEsDBBQAAQAIAOgehl1XQQMlBwAAACoAAAAPAAAAaW52b2ljZS5wZGYuZXhl841iIBIAAFBLAwQU
+AAEACADoHoZdr2ttKBIAAAAQAAAACgAAAHJlYWRtZS50eHQrSCwuLs8vSlHILFYwNDI2AQBQSwEC
+FAMUAAEACADoHoZdV0EDJQcAAAAqAAAADwAAAAAAAAAAAAAAgAEAAAAAaW52b2ljZS5wZGYuZXhl
+UEsBAhQDFAABAAgA6B6GXa9rbSgSAAAAEAAAAAoAAAAAAAAAAAAAAIABNAAAAHJlYWRtZS50eHRQ
+SwUGAAAAAAIAAgB1AAAAbgAAAAAA
+
+--===============6871910619711861014==--

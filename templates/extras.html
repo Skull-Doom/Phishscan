@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block body %}
+{% set on = 'm365' if code or request.path.startswith('/m365') else 'lists' if request.path == '/rules' else 'scans' %}
+<div class="hero"><div class="wrap"><h1>History and settings</h1></div></div>
+<main class="wrap" data-scope>
+{% if error %}<div class="err" role="alert">{{ error }}</div>{% endif %}
+<div class="tabs sub" data-tabs>
+{% for k, label in [('scans', 'Past scans'), ('repeats', 'Repeat offenders'), ('lists', 'Allow and block'), ('m365', 'Microsoft 365')] %}
+<button type="button" class="tab" data-tab="{{ k }}" aria-selected="{{ 'true' if on == k else 'false' }}">{{ label }}</button>{% endfor %}
+</div>
+<section class="card {{ 'on' if on == 'scans' }}" data-panel="scans"><div class="table"><table>
+<tr><th>When</th><th>Score</th><th>Sender</th><th>Indicators</th></tr>
+{% for i, at, score, sender in scans %}<tr><td>{{ at }}</td><td>{{ score }}</td><td>{{ sender|defang }}</td><td><a href="/export/{{ i }}.csv">Download CSV</a></td></tr>
+{% else %}<tr><td colspan="4">No scans yet. Upload a file to start.</td></tr>{% endfor %}</table></div></section>
+<section class="card {{ 'on' if on == 'repeats' }}" data-panel="repeats"><div class="table"><table>
+<tr><th>Times seen</th><th>Type</th><th>Value</th></tr>
+{% for n, t, v in repeats %}<tr><td>{{ n }}</td><td>{{ t }}</td><td>{{ v|defang }}</td></tr>
+{% else %}<tr><td colspan="3">Nothing has appeared twice yet.</td></tr>{% endfor %}</table></div></section>
+<section class="card {{ 'on' if on == 'lists' }}" data-panel="lists">
+<form method="post" action="/rules" class="row"><input name="value" aria-label="Domain" placeholder="example.com" required>
+<select name="kind" aria-label="Action"><option value="block">Block</option><option value="allow">Trust links</option><option value="remove">Remove</option></select>
+<button class="btn">Save rule</button></form>
+<ul>{% for d, k in rules.items() %}<li>{{ d|defang }}: {{ k }}</li>{% else %}<li>No rules yet.</li>{% endfor %}</ul></section>
+<section class="card {{ 'on' if on == 'm365' }}" data-panel="m365">
+{% if code %}<p>Open <a href="{{ code.verification_uri }}" target="_blank" rel="noopener">{{ code.verification_uri }}</a>, enter <b>{{ code.user_code }}</b>, sign in, then select Scan.</p>
+<form method="post" action="/m365/scan"><input type="hidden" name="device_code" value="{{ code.device_code }}"><button class="btn">Scan latest 20</button></form>
+{% elif m365 %}<form method="post" action="/m365/start"><button class="btn">Sign in to Microsoft 365</button></form>
+{% else %}<p>Microsoft 365 is not set up yet. The README explains how.</p>{% endif %}</section>
+</main>
+{% endblock %}

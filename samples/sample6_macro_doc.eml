@@ -1,0 +1,35 @@
+From: Accounts Team <accounts@company-mail.example>
+To: atharva@example.com
+Subject: Salary update
+Date: Sun, 06 Dec 2026 10:00:00 +0530
+Authentication-Results: mx.example.com; spf=pass; dkim=pass; dmarc=pass
+Return-Path: <accounts@company-mail.example>
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="===============7540834026615643030=="
+
+--===============7540834026615643030==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+
+Hello,
+
+Please find the file attached.
+
+Regards
+
+--===============7540834026615643030==
+Content-Type: application/octet-stream
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="Salary_Update.docm"
+MIME-Version: 1.0
+
+UEsDBBQAAAAIAOgehl3HHBc8CgAAAAgAAAATAAAAW0NvbnRlbnRfVHlwZXNdLnhtbLMJqSxILda3
+AwBQSwMEFAAAAAgA6B6GXd1ahg0PAAAADQAAABEAAAB3b3JkL2RvY3VtZW50LnhtbLMpt0rJTy7N
+Tc0r0bcDAFBLAwQUAAAACADoHoZdrelzWCEAAAAhAAAAEwAAAHdvcmQvdmJhUHJvamVjdC5iaW67
+cF7wwcKNUg8dS0vy/QtS8xSCM1JzchQK8stTi4pBTABQSwECFAMUAAAACADoHoZdxxwXPAoAAAAI
+AAAAEwAAAAAAAAAAAAAAgAEAAAAAW0NvbnRlbnRfVHlwZXNdLnhtbFBLAQIUAxQAAAAIAOgehl3d
+WoYNDwAAAA0AAAARAAAAAAAAAAAAAACAATsAAAB3b3JkL2RvY3VtZW50LnhtbFBLAQIUAxQAAAAI
+AOgehl2t6XNYIQAAACEAAAATAAAAAAAAAAAAAACAAXkAAAB3b3JkL3ZiYVByb2plY3QuYmluUEsF
+BgAAAAADAAMAwQAAAMsAAAAAAA==
+
+--===============7540834026615643030==--

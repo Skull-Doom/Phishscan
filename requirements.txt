@@ -1,0 +1,6 @@
+Flask>=3.0
+oletools>=0.60
+extract-msg
+opencv-python-headless
+pypdfium2
+Pillow

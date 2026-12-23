@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% from "_macros.html" import report_body %}
+{% block body %}
+<main class="wrap">
+  <p><a href="/upload">Check another file</a></p>
+  {{ report_body(r, filename) }}
+</main>
+{% endblock %}

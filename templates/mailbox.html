@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block body %}
+<div class="card">
+  <h1>Scan your mailbox</h1>
+  <p class="muted">Check the newest emails in your inbox for phishing <b>before you open them</b>. Every email gets its own full report, with the most dangerous ones at the top.</p>
+  {% if error %}<div class="err">{{ error }}</div>{% endif %}
+  <form action="/mailbox/scan" method="post" autocomplete="off">
+    <div class="form-grid">
+      <div><label for="user">Email address</label><input id="user" name="user" type="email" value="{{ form.user or '' }}" placeholder="you@gmail.com" required></div>
+      <div><label for="password">App password</label><input id="password" name="password" type="password" placeholder="16-character app password" autocomplete="new-password" required></div>
+      <div><label for="host">IMAP server</label><input id="host" name="host" type="text" value="{{ form.host or 'imap.gmail.com' }}" required></div>
+      <div><label for="folder">Folder</label>
+        <select id="folder" name="folder">
+          <option value="inbox" {{ 'selected' if form.folder == 'inbox' }}>Inbox</option>
+          <option value="spam" {{ 'selected' if form.folder == 'spam' }}>Spam (Gmail only)</option>
+          <option value="all" {{ 'selected' if form.folder == 'all' }}>All Mail (Gmail only)</option>
+        </select></div>
+      <div><label for="which">Which emails</label>
+        <select id="which" name="which">
+          <option value="all" {{ 'selected' if form.which == 'all' }}>All emails</option>
+          <option value="unread" {{ 'selected' if form.which == 'unread' }}>Unread only</option>
+        </select></div>
+      <div><label for="count">How many (newest first)</label>
+        <select id="count" name="count">
+          {% for n in (10, 20, 50, 100, 200) %}<option value="{{ n }}" {{ 'selected' if form.count == n|string }}>Latest {{ n }}</option>{% endfor %}
+        </select></div>
+      <div class="full"><label style="display:flex;gap:8px;align-items:center;color:inherit;font-size:14px">
+        <input type="checkbox" name="only_att" style="width:auto" {{ 'checked' if form.only_att }}>
+        Only emails that have attachments (Gmail filters on the server; other providers are filtered after download)</label></div>
+      <div class="full"><label style="display:flex;gap:8px;align-items:center;color:inherit;font-size:14px">
+        <input type="checkbox" name="fast" style="width:auto" {{ 'checked' if form.fast is not defined or form.fast }}>
+        Fast mode (skip VirusTotal and ClamAV; recommended for big scans, file type, macros, PDF, ZIP and strings checks still run)</label></div>
+    </div>
+    <button class="btn" type="submit">Fetch &amp; scan</button>
+    <span class="muted" style="margin-left:10px">Large scans can take a minute. Please wait after clicking.</span>
+  </form>
+</div>
+
+<div class="card">
+  <h2>How to get a Gmail app password</h2>
+  <ul>
+    <li>Use a <b>personal</b> Gmail account. Turn on 2-Step Verification, then create an app password at <code>myaccount.google.com/apppasswords</code>.</li>
+    <li>Do not scan a work or school mailbox without your IT team's approval. Microsoft 365 work accounts usually block this method.</li>
+    <li>Other providers work too: enter their IMAP server (for example <code>outlook.office365.com</code>) and an app password.</li>
+  </ul>
+  <h2 style="margin-top:16px">Privacy and safety</h2>
+  <ul>
+    <li><b>Read-only:</b> the folder is opened in read-only mode and emails are fetched with <code>BODY.PEEK</code>, so nothing is marked as read, moved or deleted.</li>
+    <li>Your password is used for this one scan and is <b>never stored or logged</b>. Everything runs on your own computer (this page is only reachable from 127.0.0.1).</li>
+    <li>Email HTML is never displayed, links are never opened, and attachments are only read as data.</li>
+  </ul>
+</div>
+{% endblock %}

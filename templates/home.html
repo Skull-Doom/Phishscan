@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block body %}
+<div class="hero"><div class="wrap">
+  <h1>Check email before you trust it</h1>
+  <p>Scan a mailbox or a saved message and get a clear risk score.</p>
+</div></div>
+<main class="home wrap">
+  {% if error %}<div class="err" role="alert">{{ error }}</div>{% endif %}
+
+  <section class="card {{ 'on' if tab == 'mailbox' }}" data-panel="mailbox">
+    <h2>Scan your mailbox</h2>
+    <p class="muted">Read-only: nothing is marked as read, moved or deleted. Your password is not stored.</p>
+    <form action="/mailbox/scan" method="post" autocomplete="off">
+      <div class="grid">
+        <div><label for="user">Email address</label><input id="user" name="user" type="email" value="{{ form.user or '' }}" placeholder="you@gmail.com" required></div>
+        <div><label for="password">App password</label><input id="password" name="password" type="password" autocomplete="new-password" required></div>
+        <div><label for="host">IMAP server</label><input id="host" name="host" value="{{ form.host or 'imap.gmail.com' }}" required></div>
+        <div><label for="folder">Folder</label><select id="folder" name="folder">
+          {% for v, t in [('inbox', 'Inbox'), ('spam', 'Spam (Gmail only)'), ('all', 'All mail (Gmail only)')] %}<option value="{{ v }}" {{ 'selected' if form.folder == v }}>{{ t }}</option>{% endfor %}
+        </select></div>
+        <div><label for="which">Emails</label><select id="which" name="which">
+          <option value="all">All</option><option value="unread" {{ 'selected' if form.which == 'unread' }}>Unread only</option>
+        </select></div>
+        <div><label for="count">How many</label><select id="count" name="count">
+          {% for n in (10, 20, 50, 100, 200) %}<option value="{{ n }}" {{ 'selected' if form.count == n|string }}>Latest {{ n }}</option>{% endfor %}
+        </select></div>
+        <label class="check"><input type="checkbox" name="only_att" {{ 'checked' if form.only_att }}>Only emails with attachments</label>
+        <label class="check"><input type="checkbox" name="fast" {{ 'checked' if form.fast is not defined or form.fast }}>Fast mode (skips VirusTotal and ClamAV)</label>
+      </div>
+      <button class="btn" type="submit">Scan mailbox</button>
+    </form>
+  </section>
+
+  <section class="card {{ 'on' if tab == 'upload' }}" data-panel="upload">
+    <h2>Check a saved email</h2>
+    <p class="muted">Choose a .eml or .msg file up to 5 MB. It is deleted after the check.</p>
+    <form action="/analyze" method="post" enctype="multipart/form-data">
+      <label for="email">Email file</label>
+      <input id="email" type="file" name="email" accept=".eml,.msg" required>
+      <button class="btn" type="submit">Analyze email</button>
+    </form>
+  </section>
+
+  <section class="{{ 'on' if tab == 'help' }}" data-panel="help">
+    <div class="card">
+      <h2>Get a Gmail app password</h2>
+      <ol>
+        <li>Turn on 2-Step Verification.</li>
+        <li>Create an app password at <code>myaccount.google.com/apppasswords</code>.</li>
+        <li>For other providers, use their IMAP server and an app password.</li>
+      </ol>
+      <p>Get your IT team’s approval before scanning a work or school mailbox.</p>
+    </div>
+    <div class="card">
+      <h2>Save an email as .eml</h2>
+      <ul>
+        <li><b>Gmail:</b> open the email, select the three dots, then Download message.</li>
+        <li><b>Outlook:</b> drag the email to your desktop, or use File, then Save As.</li>
+      </ul>
+    </div>
+  </section>
+</main>
+{% endblock %}

@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PhishScan</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script>document.documentElement.className = 'js'</script>
+  <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+</head>
+<body data-scope>
+  <header class="site-head">
+    <div class="wrap">
+      <a class="brand" href="/">Phish<span>Scan</span></a>
+      <nav class="tabs" aria-label="Main" {% if tab %}data-tabs{% endif %}>
+        {% for key, href, label in [('mailbox', '/', 'Scan mailbox'), ('upload', '/upload', 'Upload file'), ('history', '/history', 'History'), ('help', '/help', 'Help')] %}
+        <a class="tab" {% if key != 'history' %}data-tab="{{ key }}"{% endif %} href="{{ href }}" aria-selected="{{ 'true' if (tab == key or (key == 'history' and scans is defined)) else 'false' }}">{{ label }}</a>
+        {% endfor %}
+      </nav>
+    </div>
+  </header>
+  <div class="page">{% block body %}{% endblock %}</div>
+  <footer><div class="wrap">PhishScan. A low score does not prove an email is safe.</div></footer>
+</body>
+</html>

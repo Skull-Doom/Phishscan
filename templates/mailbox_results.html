@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% from "_macros.html" import report_body %}
+{% block body %}
+<main class="wrap results">
+  <div class="bar-top">
+  <div><h1>Mailbox scan results</h1>
+  <p class="muted">{{ results|length }} of {{ total }} emails checked{% if fast %} in fast mode{% endif %}{% if only_att %}, attachments only{% endif %}. Most dangerous first. <a href="/">Scan again</a></p></div>
+  <div class="counts">
+    <div><b>{{ counts.danger }}</b>Dangerous</div>
+    <div><b>{{ counts.warn }}</b>Suspicious</div>
+    <div><b>{{ counts.safe }}</b>Looks safe</div>
+    <div><b>{{ counts.with_att }}</b>With attachments</div>
+  </div>
+  </div>
+  <div class="split">
+  <div class="list">
+  <div class="tabs" role="group" aria-label="Filter emails">
+    {% for key, label in [('all', 'All'), ('danger', 'Dangerous'), ('warn', 'Suspicious'), ('safe', 'Looks safe')] %}
+    <button type="button" class="tab" data-filter="{{ key }}" aria-selected="{{ 'true' if key == 'all' else 'false' }}">{{ label }}</button>
+    {% endfor %}
+    {% if counts.failed %}<button type="button" class="tab" data-filter="failed" aria-selected="false">Not read ({{ counts.failed }})</button>{% endif %}
+  </div>
+  {% for m in results %}
+  {% set lvl = 'failed' if not m.report else 'danger' if m.report.level in ('bad', 'critical') else 'warn' if m.report.level == 'warn' else 'safe' %}
+  <details class="mail" data-level="{{ lvl }}"{% if loop.first and lvl == 'danger' %} open{% endif %}>
+    <summary>
+      {% if m.report %}
+        <span class="pill {{ m.report.level }}">{{ m.report.score }}</span>
+        <span><b>{{ m.subject }}</b><br><span class="muted">{{ m.from }}</span>
+          {% set atts = m.report.parsed.attachments %}
+          {% if atts %}<br><span class="muted">{{ atts|length }} attachment{{ 's' if atts|length != 1 }}: {{ atts|map(attribute='filename')|join(', ') }}</span>
+            {% set acat = m.report.categories|selectattr('name', 'equalto', 'Attachments')|first %}
+            {% if acat.findings %}<span class="pill high">attachment warning</span>{% endif %}{% endif %}</span>
+      {% else %}
+        <span class="pill low">?</span><span><b>{{ m.subject }}</b></span>
+      {% endif %}
+    </summary>
+    <div class="inner">
+      {% if m.report %}
+        <p class="muted">Date: {{ m.date or 'unknown' }}</p>
+        {{ report_body(m.report, m.subject) }}
+      {% else %}<p>{{ m.note }}</p>{% endif %}
+    </div>
+  </details>
+  {% else %}
+  <div class="card">No emails matched. Try all emails or another folder.</div>
+  {% endfor %}
+  <div class="card" id="none" hidden>No emails in this group.</div>
+  </div>
+  <aside id="pane" aria-label="Selected report" aria-live="polite"></aside>
+  </div>
+</main>
+{% endblock %}

@@ -1,0 +1,96 @@
+{% macro report_body(r, filename) %}
+<div class="report" data-scope>
+  <div class="card">
+    <div class="score">
+      <div class="ring {{ r.level }}">{{ r.score }}</div>
+      <div><div class="verdict">{{ r.label }}</div><div class="muted">{{ filename }}</div>{% if r.scan_id %}<a href="/export/{{ r.scan_id }}.csv">Download IOCs (CSV)</a>{% endif %}</div>
+    </div>
+  </div>
+
+  <div class="tabs" data-tabs>
+    <button type="button" class="tab" data-tab="summary" aria-selected="true">Summary</button>
+    <button type="button" class="tab" data-tab="findings" aria-selected="false">Warnings</button>
+    <button type="button" class="tab" data-tab="links" aria-selected="false">Links ({{ r.parsed.urls|length }})</button>
+    {% if r.parsed.attachments %}<button type="button" class="tab" data-tab="files" aria-selected="false">Attachments ({{ r.parsed.attachments|length }})</button>{% endif %}
+    <button type="button" class="tab" data-tab="details" aria-selected="false">Sender</button>
+  </div>
+
+  <section class="card on" data-panel="summary">
+    <h2>What you should do</h2>
+    <ul>{% for a in r.advice %}<li>{{ a }}</li>{% endfor %}</ul>
+    {% if r.floor_applied %}<p>A critical warning sign raised the score to at least 60.</p>{% endif %}
+    {% if r.notes %}<details class="tech"><summary>Checks not run</summary>{% for n in r.notes %}<p class="muted">{{ n }}</p>{% endfor %}</details>{% endif %}
+    <h2>Score breakdown</h2>
+    {% for c in r.categories %}
+      <b>{{ c.name }}</b> <span class="muted">{{ c.points }} of {{ c.max }}</span>
+      <div class="bar"><i style="width:{{ (c.points / c.max * 100)|round }}%"></i></div>
+    {% endfor %}
+  </section>
+
+  <section class="card" data-panel="findings">
+    {% set ns = namespace(n=0) %}
+    <div class="table"><table>
+      <tr><th>Level</th><th>Warning sign</th><th>Details</th></tr>
+      {% for c in r.categories %}{% for f in c.findings %}{% set ns.n = ns.n + 1 %}
+      <tr><td><span class="pill {{ f.severity }}">{{ f.severity }}</span></td><td><b>{{ f.signal }}</b></td><td>{{ f.evidence }}</td></tr>
+      {% endfor %}{% endfor %}
+      {% if ns.n == 0 %}<tr><td colspan="3" class="muted">No warning signs found.</td></tr>{% endif %}
+    </table></div>
+  </section>
+
+  <section class="card" data-panel="links">
+    {% if r.parsed.urls %}<p class="muted">Links are deliberately broken so they can’t be clicked.</p>{% endif %}
+    <div class="table"><table>
+      {% for u in r.parsed.urls %}
+      <tr><td><code>{{ u.href|defang }}</code>{% if u.text %}<br><span class="muted">Text shown: {{ u.text }}</span>{% endif %}</td></tr>
+      {% else %}<tr><td class="muted">No links found.</td></tr>{% endfor %}
+    </table></div>
+  </section>
+
+  {% if r.parsed.attachments %}
+  <section class="card" data-panel="files">
+    {% for a in r.parsed.attachments %}{% set s = a.scan %}
+    <div class="att">
+      <h3>{{ a.filename }}</h3>
+      <dl>
+        <dt>Real file type</dt><dd>{{ s.real_type }}{% if s.mismatch %} <span class="pill high">does not match its name</span>{% endif %}</dd>
+        {% if s.vt %}<dt>VirusTotal</dt><dd>{{ s.vt.summary }}</dd>{% endif %}
+        {% if s.clamav %}<dt>ClamAV</dt><dd>{{ s.clamav.summary }}</dd>{% endif %}
+        {% if s.macros %}<dt>Office macros</dt><dd>{{ s.macros.summary }}</dd>{% endif %}
+        {% if s.pdf %}<dt>PDF check</dt><dd>{{ s.pdf.summary }}{% if s.pdf.obfuscated %} <span class="pill high">hidden keywords</span>{% endif %}</dd>{% endif %}
+        {% if s.archive %}<dt>Archive</dt><dd>{{ s.archive.summary }}
+          {% if s.archive.files %}<ul>{% for f in s.archive.files[:15] %}<li><code>{{ f }}</code></li>{% endfor %}</ul>{% endif %}</dd>{% endif %}
+      </dl>
+      <details class="tech">
+        <summary>Technical details</summary>
+        <dl>
+          <dt>Size</dt><dd>{{ a.size }} bytes</dd>
+          <dt>Declared type</dt><dd>{{ a.content_type }}</dd>
+          <dt>SHA-256</dt><dd><code>{{ a.sha256 }}</code><br><a href="https://www.virustotal.com/gui/file/{{ a.sha256 }}" target="_blank" rel="noopener noreferrer">Look up on VirusTotal</a></dd>
+          {% if s.strings %}
+            {% if s.strings.commands %}<dt>Commands</dt><dd>{{ s.strings.commands|join(", ") }}</dd>{% endif %}
+            {% if s.strings.ips %}<dt>IP addresses</dt><dd>{% for ip in s.strings.ips %}<code>{{ ip|defang }}</code> {% endfor %}</dd>{% endif %}
+            {% if s.strings.urls %}<dt>Links inside</dt><dd>{% for u in s.strings.urls[:8] %}<code>{{ u|defang }}</code> {% endfor %}</dd>{% endif %}
+            {% if s.strings.emails %}<dt>Emails inside</dt><dd>{{ s.strings.emails|join(", ") }}</dd>{% endif %}
+          {% endif %}
+          {% if s.metadata %}{% for k, v in s.metadata.items() %}<dt>{{ k }}</dt><dd>{{ v }}</dd>{% endfor %}{% endif %}
+        </dl>
+      </details>
+    </div>
+    {% endfor %}
+  </section>
+  {% endif %}
+
+  <section class="card" data-panel="details">
+    <dl>
+      <dt>Subject</dt><dd>{{ r.parsed.subject }}</dd>
+      <dt>Shown sender</dt><dd>{{ r.parsed.from_name }} &lt;{{ r.parsed.from_addr }}&gt;</dd>
+      <dt>Reply goes to</dt><dd>{{ r.parsed.reply_to or "Same as sender" }}</dd>
+      <dt>SPF</dt><dd>{{ r.headers.spf }}</dd>
+      <dt>DKIM</dt><dd>{{ r.headers.dkim }}</dd>
+      <dt>DMARC</dt><dd>{{ r.headers.dmarc }}</dd>
+      <dt>Sent from IP</dt><dd>{{ r.headers.origin_ip or "Not found" }}</dd>
+    </dl>
+  </section>
+</div>
+{% endmacro %}

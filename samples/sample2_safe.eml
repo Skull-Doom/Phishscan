@@ -1,0 +1,13 @@
+Received: from mail-sor-f41.google.com (mail-sor-f41.google.com [209.85.220.41])
+	by mx.example.com with ESMTPS; Thu, 3 Dec 2026 10:00:00 +0530
+Authentication-Results: mx.example.com; spf=pass smtp.mailfrom=gmail.com; dkim=pass header.d=gmail.com; dmarc=pass header.from=gmail.com
+Return-Path: <priya@gmail.com>
+From: Priya Sharma <priya@gmail.com>
+To: atharva@example.com
+Subject: Lunch tomorrow?
+Date: Thu, 3 Dec 2026 10:00:00 +0530
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+
+Hi Atharva, are you free for lunch tomorrow at 1 PM? Let me know.
+Priya

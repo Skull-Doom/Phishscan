@@ -1,0 +1,28 @@
+Received: from mail.secure-paypa1-verify.xyz (unknown [185.234.219.77])
+	by mx.example.com with ESMTP id abc123
+	for <victim@example.com>; Thu, 3 Dec 2026 09:14:02 +0530
+Received: from localhost (127.0.0.1) by mail.secure-paypa1-verify.xyz
+Authentication-Results: mx.example.com; spf=fail smtp.mailfrom=secure-paypa1-verify.xyz; dkim=none; dmarc=fail header.from=secure-paypa1-verify.xyz
+Return-Path: <bounce@secure-paypa1-verify.xyz>
+From: "PayPal Support" <support@secure-paypa1-verify.xyz>
+Reply-To: <helpdesk@gmail.com>
+To: victim@example.com
+Subject: URGENT: Your account has been suspended
+Date: Thu, 3 Dec 2026 09:13:50 +0530
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="BOUND"
+
+--BOUND
+Content-Type: text/html; charset="utf-8"
+
+<html><body>
+<p>Dear Customer, we detected unusual activity. Verify your password within 24 hours or your account will be closed.</p>
+<p><a href="http://185.234.219.77/login/paypal.php">https://www.paypal.com/verify</a></p>
+</body></html>
+--BOUND
+Content-Type: application/octet-stream; name="invoice.pdf.exe"
+Content-Disposition: attachment; filename="invoice.pdf.exe"
+Content-Transfer-Encoding: base64
+
+TVqQAAMAAAAEAAAA//8AALgAAAAAAAAA
+--BOUND--

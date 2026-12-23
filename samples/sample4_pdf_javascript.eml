@@ -1,0 +1,31 @@
+From: Accounts Team <accounts@company-mail.example>
+To: atharva@example.com
+Subject: Your statement
+Date: Sun, 06 Dec 2026 10:00:00 +0530
+Authentication-Results: mx.example.com; spf=pass; dkim=pass; dmarc=pass
+Return-Path: <accounts@company-mail.example>
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="===============0759887600636733378=="
+
+--===============0759887600636733378==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+
+Hello,
+
+Please find the file attached.
+
+Regards
+
+--===============0759887600636733378==
+Content-Type: application/octet-stream
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="Statement.pdf"
+MIME-Version: 1.0
+
+JVBERi0xLjQKMSAwIG9iajw8IC9UeXBlIC9DYXRhbG9nIC9PcGVuQWN0aW9uIDIgMCBSID4+ZW5k
+b2JqCjIgMCBvYmo8PCAvUyAvSiM2MXZhU2NyaXB0IC9KUyAoYXBwLmFsZXJ0KCdoaScpOykgPj5l
+bmRvYmoKMyAwIG9iajw8IC9TIC9VUkkgL1VSSSAoaHR0cDovL3NlY3VyZS1wYXlwYTEtdmVyaWZ5
+Lnh5ei9sb2dpbikgPj5lbmRvYmoKdHJhaWxlcjw8Pj4KJSVFT0Y=
+
+--===============0759887600636733378==--
